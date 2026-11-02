@@ -1,5 +1,7 @@
 # Changelog
 
+- Added `scripts/report_assessment_gate_status.py` and deterministic freshness reports for all three valid fixtures. The report inventories assessment-card gate statuses/evidence and the optional dossier review gate for human inspection only; attention items do not score, grade, diagnose, profile, decide gates automatically, claim readiness, approve use, or authorize deployment.
+
 ## 2026-10-26
 
 - Added a deterministic, self-contained Windows-openable HTML review packet for the public-domain learning dossier, with fail-closed validation, offline boundaries, and focused tests. It remains local review material only.

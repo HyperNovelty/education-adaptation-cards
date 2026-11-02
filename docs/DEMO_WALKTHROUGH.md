@@ -68,6 +68,22 @@ responses, reviewer notes, aggregate counts, and attention items. Attention
 items request human inspection only; they are never scores, grades, diagnoses,
 profiles, readiness claims, approvals, or deployment authorization.
 
+## Review Assessment-Gate Status
+
+Run the assessment-gate report and all three freshness checks:
+
+```bash
+python3 scripts/report_assessment_gate_status.py --input examples/education_cards.minimal.json --check examples/rendered/minimal_assessment_gate_status.json
+python3 scripts/report_assessment_gate_status.py --input examples/education_cards.review_packet_fixture.json --check examples/rendered/review_packet_assessment_gate_status.json
+python3 scripts/report_assessment_gate_status.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_assessment_gate_status.json
+```
+
+This preserves assessment-card order, gate IDs/names/statuses, required evidence
+text, human-review roles, and (when present) dossier review-gate evidence IDs
+and reviewer notes. Attention means human inspection only. The report never
+scores learners, grades, diagnoses, profiles, decides a gate automatically,
+claims readiness, approves use, or authorizes deployment.
+
 ## What the Validator Checks
 
 Run:

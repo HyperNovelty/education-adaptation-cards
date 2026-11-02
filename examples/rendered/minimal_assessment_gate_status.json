@@ -1,0 +1,81 @@
+{
+  "report_type": "education_adaptation_cards.assessment_gate_status",
+  "report_version": "1.0",
+  "source_path": "examples/education_cards.minimal.json",
+  "packet_id": "synthetic_review_packet_minimal",
+  "boundary_statement": "This is a local reviewer decision surface only; attention items require human inspection and are not scores, grades, diagnoses, profiles, readiness claims, approvals, or deployment authorization.",
+  "assessment_cards": [
+    {
+      "card_id": "assessment_gate_card_minimal",
+      "card_type": "assessment_gate_card",
+      "human_review": {
+        "status": "needs_human_review",
+        "required_roles": [
+          "editor",
+          "curriculum_reviewer"
+        ]
+      },
+      "assessment_gates": [
+        {
+          "gate_id": "source_support_gate",
+          "gate_name": "Source support present for every claim",
+          "gate_status": "needs_review",
+          "evidence_required": [
+            "Source ledger IDs for all factual claims",
+            "Reviewer note for unresolved claims"
+          ]
+        },
+        {
+          "gate_id": "classroom_safety_gate",
+          "gate_name": "Draft-only classroom safety label retained",
+          "gate_status": "needs_review",
+          "evidence_required": [
+            "Visible draft-only label",
+            "Teacher/curriculum reviewer signoff"
+          ]
+        }
+      ]
+    }
+  ],
+  "dossier_review_gate": null,
+  "attention_items": [
+    {
+      "kind": "assessment_card_human_review",
+      "id": "assessment_gate_card_minimal",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[2].human_review.status"
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "source_support_gate",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[0].gate_status"
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "classroom_safety_gate",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[1].gate_status"
+    }
+  ],
+  "counts": {
+    "assessment_cards": 1,
+    "assessment_gates": 2,
+    "dossier_review_gates": 0,
+    "attention_items": 3,
+    "assessment_gates_by_status": {
+      "pass": 0,
+      "fail": 0,
+      "needs_review": 2,
+      "not_run": 0
+    },
+    "card_human_review_by_status": {
+      "draft_only": 0,
+      "needs_human_review": 1
+    },
+    "dossier_review_gate_by_status": {
+      "draft_only": 0,
+      "needs_human_review": 0
+    }
+  }
+}

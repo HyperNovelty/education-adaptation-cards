@@ -1,0 +1,93 @@
+{
+  "report_type": "education_adaptation_cards.assessment_gate_status",
+  "report_version": "1.0",
+  "source_path": "examples/education_cards.public_domain_folder_dossier.json",
+  "packet_id": "alice_public_domain_folder_dossier",
+  "boundary_statement": "This is a local reviewer decision surface only; attention items require human inspection and are not scores, grades, diagnoses, profiles, readiness claims, approvals, or deployment authorization.",
+  "assessment_cards": [
+    {
+      "card_id": "assessment_gate_card_alice_folder",
+      "card_type": "assessment_gate_card",
+      "human_review": {
+        "status": "needs_human_review",
+        "required_roles": [
+          "teacher",
+          "curriculum_reviewer"
+        ]
+      },
+      "assessment_gates": [
+        {
+          "gate_id": "folder_metadata_present",
+          "gate_name": "Mission, source sheet, question map, practice task, evidence checklist, and review gate are present",
+          "gate_status": "pass",
+          "evidence_required": [
+            "learning_dossier object",
+            "All six required dossier sections"
+          ]
+        },
+        {
+          "gate_id": "folder_evidence_linked",
+          "gate_name": "Practice task and review gate name checklist evidence IDs",
+          "gate_status": "needs_review",
+          "evidence_required": [
+            "Practice evidence output IDs",
+            "Review gate evidence required IDs"
+          ]
+        }
+      ]
+    }
+  ],
+  "dossier_review_gate": {
+    "gate_id": "gate_folder_evidence_review",
+    "status": "needs_human_review",
+    "required_roles": [
+      "teacher",
+      "curriculum_reviewer"
+    ],
+    "evidence_required_ids": [
+      "evidence_source_id_present",
+      "evidence_boundary_label_present"
+    ],
+    "reviewer_note": "Human reviewers must confirm source IDs, public-domain citation notes, and claim-boundary labels before any separate use decision."
+  },
+  "attention_items": [
+    {
+      "kind": "assessment_card_human_review",
+      "id": "assessment_gate_card_alice_folder",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[2].human_review.status"
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "folder_evidence_linked",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[1].gate_status"
+    },
+    {
+      "kind": "dossier_review_gate",
+      "id": "gate_folder_evidence_review",
+      "reason": "needs_human_review",
+      "location": "learning_dossier.review_gate.status"
+    }
+  ],
+  "counts": {
+    "assessment_cards": 1,
+    "assessment_gates": 2,
+    "dossier_review_gates": 1,
+    "attention_items": 3,
+    "assessment_gates_by_status": {
+      "pass": 1,
+      "fail": 0,
+      "needs_review": 1,
+      "not_run": 0
+    },
+    "card_human_review_by_status": {
+      "draft_only": 0,
+      "needs_human_review": 1
+    },
+    "dossier_review_gate_by_status": {
+      "draft_only": 0,
+      "needs_human_review": 1
+    }
+  }
+}

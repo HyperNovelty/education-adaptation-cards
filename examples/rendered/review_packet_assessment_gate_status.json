@@ -1,0 +1,102 @@
+{
+  "report_type": "education_adaptation_cards.assessment_gate_status",
+  "report_version": "1.0",
+  "source_path": "examples/education_cards.review_packet_fixture.json",
+  "packet_id": "voice_to_source_synthetic_packet_edu_mock",
+  "boundary_statement": "This is a local reviewer decision surface only; attention items require human inspection and are not scores, grades, diagnoses, profiles, readiness claims, approvals, or deployment authorization.",
+  "assessment_cards": [
+    {
+      "card_id": "assessment_gate_card_review_packet_release",
+      "card_type": "assessment_gate_card",
+      "human_review": {
+        "status": "needs_human_review",
+        "required_roles": [
+          "editor",
+          "curriculum_reviewer",
+          "legal_or_policy"
+        ]
+      },
+      "assessment_gates": [
+        {
+          "gate_id": "all_required_card_types_present",
+          "gate_name": "Teacher, student, and assessment/gate cards are all present exactly once",
+          "gate_status": "pass",
+          "evidence_required": [
+            "One teacher_card",
+            "One student_card",
+            "One assessment_gate_card"
+          ]
+        },
+        {
+          "gate_id": "source_ids_preserved",
+          "gate_name": "Source IDs are preserved in education outputs",
+          "gate_status": "needs_review",
+          "evidence_required": [
+            "Claim-to-source map",
+            "No unsupported new factual claims"
+          ]
+        },
+        {
+          "gate_id": "human_review_roles_assigned",
+          "gate_name": "Required human review roles are explicit",
+          "gate_status": "needs_review",
+          "evidence_required": [
+            "Teacher reviewer",
+            "Editor reviewer",
+            "Curriculum reviewer"
+          ]
+        },
+        {
+          "gate_id": "no_public_or_account_action",
+          "gate_name": "No publish, account, network, LMS, or student-data action is requested",
+          "gate_status": "pass",
+          "evidence_required": [
+            "Local-only artifact paths",
+            "No credential or account fields"
+          ]
+        }
+      ]
+    }
+  ],
+  "dossier_review_gate": null,
+  "attention_items": [
+    {
+      "kind": "assessment_card_human_review",
+      "id": "assessment_gate_card_review_packet_release",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[2].human_review.status"
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "source_ids_preserved",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[1].gate_status"
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "human_review_roles_assigned",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[2].gate_status"
+    }
+  ],
+  "counts": {
+    "assessment_cards": 1,
+    "assessment_gates": 4,
+    "dossier_review_gates": 0,
+    "attention_items": 3,
+    "assessment_gates_by_status": {
+      "pass": 2,
+      "fail": 0,
+      "needs_review": 2,
+      "not_run": 0
+    },
+    "card_human_review_by_status": {
+      "draft_only": 0,
+      "needs_human_review": 1
+    },
+    "dossier_review_gate_by_status": {
+      "draft_only": 0,
+      "needs_human_review": 0
+    }
+  }
+}
