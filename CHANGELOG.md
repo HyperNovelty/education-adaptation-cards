@@ -1,5 +1,7 @@
 # Changelog
 
+- Added `scripts/report_reviewer_action_queue.py` and three deterministic freshness reports. The flat source-ordered queue combines pending local packet, dossier, card, learner-question, misconception-evidence, and assessment-gate review items without ranking, scoring, readiness, approval, or deployment authority.
+
 - Added `scripts/report_assessment_gate_status.py` and deterministic freshness reports for all three valid fixtures. The report inventories assessment-card gate statuses/evidence and the optional dossier review gate for human inspection only; attention items do not score, grade, diagnose, profile, decide gates automatically, claim readiness, approve use, or authorize deployment.
 
 ## 2026-10-26

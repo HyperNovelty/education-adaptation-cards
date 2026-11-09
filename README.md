@@ -43,6 +43,7 @@ JSON schema and fixtures for AI-era education adaptation cards: source-bound lea
 - `scripts/report_review_boundaries.py` — deterministic stdlib CLI that inventories packet, dossier, and card review states.
 - `scripts/report_learner_inquiry_status.py` — deterministic stdlib CLI that inventories learner-question status/source bindings and misconception evidence for human inspection only.
 - `scripts/report_assessment_gate_status.py` — deterministic stdlib CLI that inventories assessment-card gate statuses, evidence requirements, and the optional dossier review gate for human inspection only.
+- `scripts/report_reviewer_action_queue.py` — deterministic stdlib CLI that flattens pending packet, dossier, card, learner-question, misconception-evidence, and assessment-gate review items into one source-ordered queue.
 - `examples/rendered/minimal_learner_inquiry_status.json`, `examples/rendered/review_packet_learner_inquiry_status.json`, and `examples/rendered/public_domain_learner_inquiry_status.json` — checked-in freshness reports for all valid fixtures.
 - `examples/rendered/minimal_assessment_gate_status.json`, `examples/rendered/review_packet_assessment_gate_status.json`, and `examples/rendered/public_domain_assessment_gate_status.json` — checked-in assessment-gate freshness reports for all valid fixtures.
 - `scripts/render_learning_dossier.py` — deterministic stdlib renderer for local markdown learning dossiers/review packets.
@@ -66,6 +67,8 @@ The learner-inquiry status report is a reviewer decision surface only. Its atten
 
 The assessment-gate status report is also a reviewer decision surface only. Its attention items mean human inspection is needed; they never score learners, grade, diagnose, profile, decide a gate automatically, claim learner/classroom readiness, approve use, or authorize deployment.
 
+The reviewer action queue is a flat convenience surface over those local states. It is not ranked or weighted, and its items never score, grade, diagnose, profile, claim readiness, approve use, or authorize deployment.
+
 ## Try it in 2 minutes
 
 ```bash
@@ -82,6 +85,9 @@ python3 scripts/report_learner_inquiry_status.py --input examples/education_card
 python3 scripts/report_assessment_gate_status.py --input examples/education_cards.minimal.json --check examples/rendered/minimal_assessment_gate_status.json
 python3 scripts/report_assessment_gate_status.py --input examples/education_cards.review_packet_fixture.json --check examples/rendered/review_packet_assessment_gate_status.json
 python3 scripts/report_assessment_gate_status.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_assessment_gate_status.json
+python3 scripts/report_reviewer_action_queue.py --input examples/education_cards.minimal.json --check examples/rendered/minimal_reviewer_action_queue.json
+python3 scripts/report_reviewer_action_queue.py --input examples/education_cards.review_packet_fixture.json --check examples/rendered/review_packet_reviewer_action_queue.json
+python3 scripts/report_reviewer_action_queue.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_reviewer_action_queue.json
 python3 scripts/report_forbidden_authority_fields.py --check examples/rendered/forbidden_authority_fields.json
 python3 scripts/render_learning_dossier.py --input examples/education_cards.review_packet_fixture.json --output /tmp/education_demo_dossier.md
 python3 scripts/render_learning_dossier.py --input examples/education_cards.public_domain_folder_dossier.json --output /tmp/public_domain_learning_dossier.md

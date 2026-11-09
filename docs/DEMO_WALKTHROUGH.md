@@ -84,6 +84,23 @@ and reviewer notes. Attention means human inspection only. The report never
 scores learners, grades, diagnoses, profiles, decides a gate automatically,
 claims readiness, approves use, or authorizes deployment.
 
+## Review the Flat Action Queue
+
+To inspect one source-ordered list instead of reconciling the separate reports:
+
+```bash
+python3 scripts/report_reviewer_action_queue.py --input examples/education_cards.minimal.json --check examples/rendered/minimal_reviewer_action_queue.json
+python3 scripts/report_reviewer_action_queue.py --input examples/education_cards.review_packet_fixture.json --check examples/rendered/review_packet_reviewer_action_queue.json
+python3 scripts/report_reviewer_action_queue.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_reviewer_action_queue.json
+```
+
+The queue includes only pending local-review states, unanswered or
+insufficiently sourced/out-of-scope questions, high or unknown misconception
+evidence, and assessment or dossier review conditions that need inspection.
+Each item keeps its source location and any source or required-evidence IDs.
+It is not ranked or weighted, and it never scores, grades, diagnoses, profiles,
+claims readiness, approves use, or authorizes deployment.
+
 ## What the Validator Checks
 
 Run:
@@ -158,13 +175,14 @@ or clickable source URL.
    creator, publication year, public-domain basis, URL, and minimal excerpt.
 4. Run the review-boundary report and confirm every packet, dossier, gate, and
    card state remains local-only.
-5. Run the forbidden-authority inventory check and confirm it is fresh.
-6. Open the rendered dossier and confirm it says local review material only, not
+5. Run the flat action queue and inspect the source-ordered items and counts.
+6. Run the forbidden-authority inventory check and confirm it is fresh.
+7. Open the rendered dossier and confirm it says local review material only, not
    classroom-cleared, and no LMS/network/account/publish/student-data actions are
    authorized.
-7. Optionally run an invalid fixture through the renderer and confirm it reports
+8. Optionally run an invalid fixture through the renderer and confirm it reports
    `render_boundary=failed` without writing markdown.
-8. Open the HTML packet locally and confirm the exact check above prints
+9. Open the HTML packet locally and confirm the exact check above prints
    `html_render_check=ok`.
 
 That is the whole demo: a small fixture contract, a local validator, a

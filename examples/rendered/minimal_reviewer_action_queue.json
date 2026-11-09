@@ -1,0 +1,84 @@
+{
+  "report_type": "education_adaptation_cards.reviewer_action_queue",
+  "report_version": "1.0",
+  "source_path": "examples/education_cards.minimal.json",
+  "packet_id": "synthetic_review_packet_minimal",
+  "boundary_statement": "This is a local human-review convenience surface only; items are not scoring, grading, diagnosis, profiling, readiness, approval, or deployment authority.",
+  "items": [
+    {
+      "kind": "packet_review",
+      "id": "packet:synthetic_review_packet_minimal",
+      "reason": "draft_only",
+      "location": "review_packet.packet_status",
+      "action": "Have a human reviewer inspect the packet's local review state."
+    },
+    {
+      "kind": "card_review",
+      "id": "card:teacher_card_minimal",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[0].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "card_review",
+      "id": "card:student_card_minimal",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[1].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "learner_question",
+      "id": "question:student_card_minimal:question_source_confidence",
+      "reason": "partially_sourced",
+      "location": "card:student_card_minimal.learner_questions[0]",
+      "action": "Have a human reviewer inspect this learner question and its source binding.",
+      "source_ids": [
+        "S001"
+      ]
+    },
+    {
+      "kind": "card_review",
+      "id": "card:assessment_gate_card_minimal",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[2].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "gate:assessment_gate_card_minimal:source_support_gate",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[0].gate_status",
+      "action": "Have a human reviewer inspect this assessment gate and its required evidence.",
+      "evidence_required": [
+        "Source ledger IDs for all factual claims",
+        "Reviewer note for unresolved claims"
+      ]
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "gate:assessment_gate_card_minimal:classroom_safety_gate",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[1].gate_status",
+      "action": "Have a human reviewer inspect this assessment gate and its required evidence.",
+      "evidence_required": [
+        "Visible draft-only label",
+        "Teacher/curriculum reviewer signoff"
+      ]
+    }
+  ],
+  "counts": {
+    "total": 7,
+    "by_kind": {
+      "packet_review": 1,
+      "card_review": 3,
+      "learner_question": 1,
+      "assessment_gate": 2
+    },
+    "by_reason": {
+      "draft_only": 1,
+      "needs_human_review": 3,
+      "partially_sourced": 1,
+      "needs_review": 2
+    }
+  }
+}

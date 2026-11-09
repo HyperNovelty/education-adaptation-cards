@@ -1,0 +1,97 @@
+{
+  "report_type": "education_adaptation_cards.reviewer_action_queue",
+  "report_version": "1.0",
+  "source_path": "examples/education_cards.review_packet_fixture.json",
+  "packet_id": "voice_to_source_synthetic_packet_edu_mock",
+  "boundary_statement": "This is a local human-review convenience surface only; items are not scoring, grading, diagnosis, profiling, readiness, approval, or deployment authority.",
+  "items": [
+    {
+      "kind": "packet_review",
+      "id": "packet:voice_to_source_synthetic_packet_edu_mock",
+      "reason": "draft_only",
+      "location": "review_packet.packet_status",
+      "action": "Have a human reviewer inspect the packet's local review state."
+    },
+    {
+      "kind": "card_review",
+      "id": "card:teacher_card_source_locked_lesson",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[0].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "card_review",
+      "id": "card:student_card_guided_source_check",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[1].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "learner_question",
+      "id": "question:student_card_guided_source_check:question_candidate_source",
+      "reason": "partially_sourced",
+      "location": "card:student_card_guided_source_check.learner_questions[1]",
+      "action": "Have a human reviewer inspect this learner question and its source binding.",
+      "source_ids": [
+        "C001"
+      ]
+    },
+    {
+      "kind": "misconception_evidence",
+      "id": "misconception:student_card_guided_source_check:misconception_candidate_as_approved",
+      "reason": "high",
+      "location": "card:student_card_guided_source_check.misconception_evidence[0]",
+      "action": "Have a human reviewer inspect this misconception evidence and its source binding.",
+      "source_ids": [
+        "C001"
+      ]
+    },
+    {
+      "kind": "card_review",
+      "id": "card:assessment_gate_card_review_packet_release",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[2].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "gate:assessment_gate_card_review_packet_release:source_ids_preserved",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[1].gate_status",
+      "action": "Have a human reviewer inspect this assessment gate and its required evidence.",
+      "evidence_required": [
+        "Claim-to-source map",
+        "No unsupported new factual claims"
+      ]
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "gate:assessment_gate_card_review_packet_release:human_review_roles_assigned",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[2].gate_status",
+      "action": "Have a human reviewer inspect this assessment gate and its required evidence.",
+      "evidence_required": [
+        "Teacher reviewer",
+        "Editor reviewer",
+        "Curriculum reviewer"
+      ]
+    }
+  ],
+  "counts": {
+    "total": 8,
+    "by_kind": {
+      "packet_review": 1,
+      "card_review": 3,
+      "learner_question": 1,
+      "misconception_evidence": 1,
+      "assessment_gate": 2
+    },
+    "by_reason": {
+      "draft_only": 1,
+      "needs_human_review": 3,
+      "partially_sourced": 1,
+      "high": 1,
+      "needs_review": 2
+    }
+  }
+}

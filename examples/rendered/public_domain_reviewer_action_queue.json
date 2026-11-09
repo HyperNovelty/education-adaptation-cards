@@ -1,0 +1,81 @@
+{
+  "report_type": "education_adaptation_cards.reviewer_action_queue",
+  "report_version": "1.0",
+  "source_path": "examples/education_cards.public_domain_folder_dossier.json",
+  "packet_id": "alice_public_domain_folder_dossier",
+  "boundary_statement": "This is a local human-review convenience surface only; items are not scoring, grading, diagnosis, profiling, readiness, approval, or deployment authority.",
+  "items": [
+    {
+      "kind": "packet_review",
+      "id": "packet:alice_public_domain_folder_dossier",
+      "reason": "draft_only",
+      "location": "review_packet.packet_status",
+      "action": "Have a human reviewer inspect the packet's local review state."
+    },
+    {
+      "kind": "dossier_review_state",
+      "id": "dossier:mission_source_to_claim",
+      "reason": "needs_human_review",
+      "location": "learning_dossier.learning_mission.review_state",
+      "action": "Have a human reviewer inspect the dossier mission's local review state."
+    },
+    {
+      "kind": "dossier_review_gate",
+      "id": "dossier_gate:gate_folder_evidence_review",
+      "reason": "needs_human_review",
+      "location": "learning_dossier.review_gate.status",
+      "action": "Have a human reviewer inspect the dossier review gate and its required evidence.",
+      "evidence_required_ids": [
+        "evidence_source_id_present",
+        "evidence_boundary_label_present"
+      ]
+    },
+    {
+      "kind": "card_review",
+      "id": "card:teacher_card_alice_source_folder",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[0].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "card_review",
+      "id": "card:student_card_alice_source_check",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[1].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "card_review",
+      "id": "card:assessment_gate_card_alice_folder",
+      "reason": "needs_human_review",
+      "location": "education_adaptation_cards[2].human_review.status",
+      "action": "Have a human reviewer inspect this card's local review state."
+    },
+    {
+      "kind": "assessment_gate",
+      "id": "gate:assessment_gate_card_alice_folder:folder_evidence_linked",
+      "reason": "needs_review",
+      "location": "education_adaptation_cards[2].assessment_gates[1].gate_status",
+      "action": "Have a human reviewer inspect this assessment gate and its required evidence.",
+      "evidence_required": [
+        "Practice evidence output IDs",
+        "Review gate evidence required IDs"
+      ]
+    }
+  ],
+  "counts": {
+    "total": 7,
+    "by_kind": {
+      "packet_review": 1,
+      "dossier_review_state": 1,
+      "dossier_review_gate": 1,
+      "card_review": 3,
+      "assessment_gate": 1
+    },
+    "by_reason": {
+      "draft_only": 1,
+      "needs_human_review": 5,
+      "needs_review": 1
+    }
+  }
+}
