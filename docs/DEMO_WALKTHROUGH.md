@@ -101,7 +101,29 @@ Each item keeps its source location and any source or required-evidence IDs.
 It is not ranked or weighted, and it never scores, grades, diagnoses, profiles,
 claims readiness, approves use, or authorizes deployment.
 
+For a single browser-openable projection of the public-domain queue, render or
+check the deterministic HTML artifact:
+
+```bash
+python3 scripts/render_reviewer_action_queue_html.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_reviewer_action_queue.html
+```
+
+Open `examples/rendered/public_domain_reviewer_action_queue.html` locally to
+inspect the seven source-ordered items, counts, reasons, locations, actions,
+and source/evidence bindings. The exact boundary statement is shown at the top.
+The page is self-contained and has no JavaScript, forms, network calls,
+external assets, response collection, approval, readiness, or deployment
+authority.
+
 ## What the Validator Checks
+
+For the complete maintainer freshness exam, run the tracked command below. It
+covers the evidence, authority, review-boundary, learner-inquiry,
+assessment-gate, reviewer-queue, Markdown dossier, and HTML artifact checks:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash scripts/check_generated_freshness.sh
+```
 
 Run:
 
@@ -184,6 +206,8 @@ or clickable source URL.
    `render_boundary=failed` without writing markdown.
 9. Open the HTML packet locally and confirm the exact check above prints
    `html_render_check=ok`.
+10. Open the reviewer action queue HTML locally and confirm its exact check
+    prints `reviewer_action_queue_html_check=ok`.
 
 That is the whole demo: a small fixture contract, a local validator, a
 review-boundary inventory, a forbidden-authority inventory, and a deterministic

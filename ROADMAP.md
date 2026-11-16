@@ -9,6 +9,8 @@ This repository explores the idea that the next classroom may be a folder: a dur
 - Keep the learner-inquiry status report and its three checked-in freshness artifacts fresh; it is a human-review surface, not learner scoring, diagnosis, readiness, approval, or deployment authority.
 - Keep the assessment-gate status report and its three checked-in freshness artifacts fresh; it is a human-review surface, not scoring, grading, diagnosis, profiling, automatic gate decisions, readiness, approval, or deployment authority.
 - Keep the reviewer action queue and its three checked-in freshness artifacts fresh; it is a flat source-ordered convenience surface, not a ranking, score, readiness decision, approval, or deployment authority.
+- Keep `examples/rendered/public_domain_reviewer_action_queue.html` fresh with its exact offline HTML check; it is a read-only browser projection of the queue, not a ranking, score, readiness decision, approval, or deployment authority.
+- Use `scripts/check_generated_freshness.sh` as the canonical maintainer exam for all checked-in generated reports and public-domain dossier/queue artifacts.
 - Keep the project local/reference-only: no student or family data, no biometric collection, no emotion inference, no proctoring recordings, no behavior scoring, no LMS integration, no classroom deployment, and no account actions.
 
 ## Program fit
@@ -23,6 +25,7 @@ This repository explores the idea that the next classroom may be a folder: a dur
 ## Recently completed
 
 - Added a deterministic, self-contained offline HTML review packet for the public-domain folder dossier, with fail-closed validation, escaping, freshness checks, and focused regression coverage.
+- Added a deterministic, self-contained offline HTML projection of the public-domain reviewer action queue, with source-ordered items, counts, bindings, fail-closed input handling, atomic output, freshness checks, and focused regression coverage.
 
 - Added a deterministic learner-inquiry status report CLI with minimal, review-packet, and public-domain freshness artifacts and explicit non-authority attention semantics.
 - Added a deterministic assessment-gate status report CLI with minimal, review-packet, and public-domain freshness artifacts and explicit non-authority attention semantics.
