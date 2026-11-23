@@ -125,6 +125,15 @@ assessment-gate, reviewer-queue, Markdown dossier, and HTML artifact checks:
 PYTHONDONTWRITEBYTECODE=1 bash scripts/check_generated_freshness.sh
 ```
 
+The same freshness exam checks the explicit public-domain review bundle manifest. It covers the source fixture and the checked-in public-domain JSON, Markdown, and HTML review artifacts in fixed source order. To inspect or verify that inventory directly:
+
+```bash
+python3 scripts/build_review_bundle_manifest.py
+python3 scripts/build_review_bundle_manifest.py --bundle-root /path/to/copied/repo --check /path/to/copied/repo/examples/rendered/public_domain_review_bundle_manifest.json
+```
+
+Run that copied-root check in a local POSIX/WSL maintainer environment. The review artifacts remain portable and offline-openable; the integrity CLI fails closed where secure descriptor-relative I/O is unavailable. The manifest contains repository-relative paths, byte sizes, and lowercase SHA-256 hashes only. The copied-root check hashes members from the copied root and compares exact manifest bytes; it makes no signature or authenticity claim. Its file-integrity boundary is not evidence truth, educational quality, learner readiness, approval, grading, or deployment permission; the manifest does not include itself.
+
 Run:
 
 ```bash

@@ -1,0 +1,61 @@
+{
+  "report_type": "education_adaptation_cards.review_bundle_manifest",
+  "report_version": 1,
+  "boundary": "File integrity is not evidence truth, educational quality, learner readiness, approval, grading, or deployment permission.",
+  "files": [
+    {
+      "path": "examples/education_cards.public_domain_folder_dossier.json",
+      "kind": "source_fixture",
+      "bytes": 11260,
+      "sha256": "202ba45b42906a62bdce30fb26e96bd0c68d3a51afb5e51d4f5bb14a8cc4a2ad"
+    },
+    {
+      "path": "examples/rendered/public_domain_dossier_evidence_coverage.json",
+      "kind": "review_json",
+      "bytes": 2169,
+      "sha256": "4e49ed91d9469deac51fc675367ade7b62e968dbba4e5e01b4bbed122839c7b7"
+    },
+    {
+      "path": "examples/rendered/public_domain_review_boundaries.json",
+      "kind": "review_json",
+      "bytes": 2077,
+      "sha256": "5fe55ea12c98752d657077c87deffd58cbe74d12d62d731e5210c745e457afc3"
+    },
+    {
+      "path": "examples/rendered/public_domain_learner_inquiry_status.json",
+      "kind": "review_json",
+      "bytes": 2082,
+      "sha256": "f4dc75b5acd0528d8e2d8576a3a7afc36c5bb6264749acd6de6f1811410be5fa"
+    },
+    {
+      "path": "examples/rendered/public_domain_assessment_gate_status.json",
+      "kind": "review_json",
+      "bytes": 3014,
+      "sha256": "d9bcd6ff7a0d6ef8e387215720d111833562d90a76ec049471f9eb669fe08d17"
+    },
+    {
+      "path": "examples/rendered/public_domain_reviewer_action_queue.json",
+      "kind": "review_json",
+      "bytes": 3019,
+      "sha256": "2d0d7b43c9f5309c06892dda372c9e8e6a51b331142d15ca68bbd83fd49752f7"
+    },
+    {
+      "path": "examples/rendered/public_domain_learning_dossier.md",
+      "kind": "review_markdown",
+      "bytes": 9184,
+      "sha256": "da2aa1fb7fea59b49dc13198d72636c0d145f12eca120d0e33f5c31071b82743"
+    },
+    {
+      "path": "examples/rendered/public_domain_learning_dossier.html",
+      "kind": "review_html",
+      "bytes": 14570,
+      "sha256": "4fe069a95c932aacbe19f40aa372b1d7ef550ed381e78e2bc786badb93822cdc"
+    },
+    {
+      "path": "examples/rendered/public_domain_reviewer_action_queue.html",
+      "kind": "review_html",
+      "bytes": 5944,
+      "sha256": "43d8ae69b675419f69ed0e04ac1a7d72a90095854b0ae2864c02b11029fa375e"
+    }
+  ]
+}

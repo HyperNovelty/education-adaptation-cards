@@ -1,5 +1,7 @@
 # Changelog
 
+- Added `scripts/build_review_bundle_manifest.py` and the checked-in public-domain review-bundle manifest. It records the explicit source fixture and checked-in JSON, Markdown, and HTML review artifacts by repository-relative path, byte size, and lowercase SHA-256 hash; the manifest is an integrity aid only and adds no evidence, readiness, approval, grading, or deployment authority.
+
 - Added `scripts/render_reviewer_action_queue_html.py` and the checked-in public-domain HTML queue artifact. It is a deterministic, self-contained browser projection of the existing source-ordered queue with counts, reasons, locations, and source/evidence bindings; it adds no ranking, scoring, readiness, approval, or deployment authority.
 
 - Added `scripts/check_generated_freshness.sh` as the tracked canonical maintainer command for the complete checked-in generated-artifact freshness exam.
