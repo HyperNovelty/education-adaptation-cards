@@ -14,6 +14,7 @@ JSON schema and fixtures for AI-era education adaptation cards: source-bound lea
 - `examples/rendered/public_domain_learning_dossier.md` — generated markdown demo from the public-domain folder dossier fixture.
 - `examples/rendered/public_domain_learning_dossier.html` — generated self-contained offline HTML review packet for local browser inspection.
 - `examples/rendered/public_domain_reviewer_action_queue.html` — generated self-contained offline HTML projection of the source-ordered reviewer action queue.
+- `examples/rendered/public_domain_review_bundle_index.html` — generated self-contained offline landing page for the explicit public-domain review bundle.
 - `examples/rendered/public_domain_review_bundle_manifest.json` — deterministic byte-size and lowercase SHA-256 inventory for the explicit public-domain review bundle; it records file identity only.
 - `examples/rendered/public_domain_dossier_evidence_coverage.json` — checked-in deterministic source/evidence coverage report for the public-domain folder dossier.
 - `examples/rendered/public_domain_review_boundaries.json` — checked-in deterministic review-boundary report for the public-domain folder dossier.
@@ -47,6 +48,7 @@ JSON schema and fixtures for AI-era education adaptation cards: source-bound lea
 - `scripts/report_assessment_gate_status.py` — deterministic stdlib CLI that inventories assessment-card gate statuses, evidence requirements, and the optional dossier review gate for human inspection only.
 - `scripts/report_reviewer_action_queue.py` — deterministic stdlib CLI that flattens pending packet, dossier, card, learner-question, misconception-evidence, and assessment-gate review items into one source-ordered queue.
 - `scripts/render_reviewer_action_queue_html.py` — deterministic stdlib renderer for the queue's local browser-review projection.
+- `scripts/render_review_bundle_index_html.py` — deterministic stdlib renderer/checker for the explicit public-domain review-bundle index; it validates local targets and writes atomically.
 - `scripts/build_review_bundle_manifest.py` — deterministic stdlib builder/checker for the explicit public-domain review bundle; it does not include itself.
 - `examples/rendered/minimal_learner_inquiry_status.json`, `examples/rendered/review_packet_learner_inquiry_status.json`, and `examples/rendered/public_domain_learner_inquiry_status.json` — checked-in freshness reports for all valid fixtures.
 - `examples/rendered/minimal_assessment_gate_status.json`, `examples/rendered/review_packet_assessment_gate_status.json`, and `examples/rendered/public_domain_assessment_gate_status.json` — checked-in assessment-gate freshness reports for all valid fixtures.
@@ -75,6 +77,8 @@ The reviewer action queue is a flat convenience surface over those local states.
 
 The offline HTML queue is a read-only projection of that same queue. It shows source order, counts, reasons, locations, actions, and source/evidence bindings; it has no JavaScript, forms, network calls, external assets, or authority to approve or deploy anything.
 
+The offline review-bundle index is a navigation-only landing page. It links the explicit source fixture, reports, dossiers, queue surfaces, and exact-byte manifest in stable order; it does not score, grade, rank, claim readiness, approve use, or authorize deployment.
+
 The review-bundle manifest binds the public-domain source fixture and its checked-in JSON, Markdown, and HTML review artifacts to repository-relative paths, byte sizes, and lowercase SHA-256 hashes. File integrity is not evidence truth, educational quality, learner readiness, approval, grading, or deployment permission.
 
 ## Try it in 2 minutes
@@ -97,6 +101,7 @@ python3 scripts/report_reviewer_action_queue.py --input examples/education_cards
 python3 scripts/report_reviewer_action_queue.py --input examples/education_cards.review_packet_fixture.json --check examples/rendered/review_packet_reviewer_action_queue.json
 python3 scripts/report_reviewer_action_queue.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_reviewer_action_queue.json
 python3 scripts/render_reviewer_action_queue_html.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_reviewer_action_queue.html
+python3 scripts/render_review_bundle_index_html.py --check examples/rendered/public_domain_review_bundle_index.html
 python3 scripts/build_review_bundle_manifest.py --check examples/rendered/public_domain_review_bundle_manifest.json
 python3 scripts/report_forbidden_authority_fields.py --check examples/rendered/forbidden_authority_fields.json
 python3 scripts/render_learning_dossier.py --input examples/education_cards.review_packet_fixture.json --output /tmp/education_demo_dossier.md
@@ -131,6 +136,7 @@ python3 scripts/report_review_boundaries.py --input examples/education_cards.rev
 python3 scripts/report_review_boundaries.py --input examples/education_cards.minimal.json --check examples/rendered/minimal_review_boundaries.json
 python3 scripts/render_learning_dossier.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_learning_dossier.md
 python3 scripts/render_learning_dossier_html.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_learning_dossier.html
+python3 scripts/render_review_bundle_index_html.py --check examples/rendered/public_domain_review_bundle_index.html
 ```
 
 

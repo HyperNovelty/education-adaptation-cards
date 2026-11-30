@@ -11,6 +11,7 @@ This repository explores the idea that the next classroom may be a folder: a dur
 - Keep the reviewer action queue and its three checked-in freshness artifacts fresh; it is a flat source-ordered convenience surface, not a ranking, score, readiness decision, approval, or deployment authority.
 - Keep `examples/rendered/public_domain_reviewer_action_queue.html` fresh with its exact offline HTML check; it is a read-only browser projection of the queue, not a ranking, score, readiness decision, approval, or deployment authority.
 - Keep `examples/rendered/public_domain_review_bundle_manifest.json` fresh with its exact-byte check; it binds the explicit public-domain review bundle for offline handoff inspection, not evidence truth, educational quality, readiness, approval, grading, or deployment.
+- Keep `examples/rendered/public_domain_review_bundle_index.html` fresh with its exact offline HTML check; it is a navigation-only entry point, not scoring, grading, ranking, readiness, approval, or deployment authority.
 - Use `scripts/check_generated_freshness.sh` as the canonical maintainer exam for all checked-in generated reports and public-domain dossier/queue artifacts.
 - Keep the project local/reference-only: no student or family data, no biometric collection, no emotion inference, no proctoring recordings, no behavior scoring, no LMS integration, no classroom deployment, and no account actions.
 
@@ -28,6 +29,7 @@ This repository explores the idea that the next classroom may be a folder: a dur
 - Added a deterministic, self-contained offline HTML review packet for the public-domain folder dossier, with fail-closed validation, escaping, freshness checks, and focused regression coverage.
 - Added a deterministic, self-contained offline HTML projection of the public-domain reviewer action queue, with source-ordered items, counts, bindings, fail-closed input handling, atomic output, freshness checks, and focused regression coverage.
 - Added a deterministic standard-library public-domain review-bundle manifest with fixed inventory order, byte sizes, lowercase SHA-256 hashes, fail-closed path checks, atomic output, exact-byte check mode, and adversarial regression coverage.
+- Added a deterministic, self-contained offline review-bundle index with explicit relative links, fail-closed target checks, atomic output, freshness integration, manifest binding, and adversarial regression coverage.
 
 - Added a deterministic learner-inquiry status report CLI with minimal, review-packet, and public-domain freshness artifacts and explicit non-authority attention semantics.
 - Added a deterministic assessment-gate status report CLI with minimal, review-packet, and public-domain freshness artifacts and explicit non-authority attention semantics.

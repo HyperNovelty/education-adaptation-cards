@@ -25,6 +25,7 @@ EXPECTED_INVENTORY = (
     ("examples/rendered/public_domain_learning_dossier.md", "review_markdown"),
     ("examples/rendered/public_domain_learning_dossier.html", "review_html"),
     ("examples/rendered/public_domain_reviewer_action_queue.html", "review_html"),
+    ("examples/rendered/public_domain_review_bundle_index.html", "review_html"),
 )
 
 

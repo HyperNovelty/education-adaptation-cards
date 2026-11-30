@@ -115,6 +115,19 @@ The page is self-contained and has no JavaScript, forms, network calls,
 external assets, response collection, approval, readiness, or deployment
 authority.
 
+For one local entry point to the complete public-domain bundle, check and open
+the deterministic index:
+
+```bash
+python3 scripts/render_review_bundle_index_html.py --check examples/rendered/public_domain_review_bundle_index.html
+```
+
+Open `examples/rendered/public_domain_review_bundle_index.html` locally. It
+lists the source fixture, JSON reports, Markdown and HTML dossiers, HTML queue,
+and exact-byte manifest in fixed order with relative local links. It is
+navigation and orientation only, with no scoring, grading, ranking, readiness,
+approval, or deployment authority.
+
 ## What the Validator Checks
 
 For the complete maintainer freshness exam, run the tracked command below. It
@@ -125,7 +138,10 @@ assessment-gate, reviewer-queue, Markdown dossier, and HTML artifact checks:
 PYTHONDONTWRITEBYTECODE=1 bash scripts/check_generated_freshness.sh
 ```
 
-The same freshness exam checks the explicit public-domain review bundle manifest. It covers the source fixture and the checked-in public-domain JSON, Markdown, and HTML review artifacts in fixed source order. To inspect or verify that inventory directly:
+The same freshness exam checks the explicit public-domain review bundle index
+before the manifest. The manifest then binds the source fixture, checked-in
+public-domain JSON, Markdown, HTML review artifacts, and index in fixed source
+order. To inspect or verify that inventory directly:
 
 ```bash
 python3 scripts/build_review_bundle_manifest.py
@@ -216,7 +232,9 @@ or clickable source URL.
 9. Open the HTML packet locally and confirm the exact check above prints
    `html_render_check=ok`.
 10. Open the reviewer action queue HTML locally and confirm its exact check
-    prints `reviewer_action_queue_html_check=ok`.
+   prints `reviewer_action_queue_html_check=ok`.
+11. Open the review-bundle index locally and confirm its exact check prints
+   `review_bundle_index_html_check=ok`, then follow its links in order.
 
 That is the whole demo: a small fixture contract, a local validator, a
 review-boundary inventory, a forbidden-authority inventory, and a deterministic

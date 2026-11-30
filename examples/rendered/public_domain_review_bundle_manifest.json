@@ -56,6 +56,12 @@
       "kind": "review_html",
       "bytes": 5944,
       "sha256": "43d8ae69b675419f69ed0e04ac1a7d72a90095854b0ae2864c02b11029fa375e"
+    },
+    {
+      "path": "examples/rendered/public_domain_review_bundle_index.html",
+      "kind": "review_html",
+      "bytes": 4084,
+      "sha256": "a92e2c48791b4eb029cb06ea2a444b98464493d91e7850e675551019c5da0e62"
     }
   ]
 }
