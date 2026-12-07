@@ -1,0 +1,33 @@
+{
+  "report_type": "education_adaptation_cards.review_bundle_audit",
+  "report_version": 1,
+  "decision": "pass",
+  "boundary": "This audit checks explicit file integrity, offline navigation, and passive index content only. It does not establish evidence truth, educational quality, grading, learner readiness, approval, or deployment permission.",
+  "checks": {
+    "manifest_identity": {
+      "status": "pass",
+      "member_count": 10
+    },
+    "index_link_coverage": {
+      "status": "pass",
+      "link_count": 10
+    },
+    "index_passive_content": {
+      "status": "pass"
+    }
+  },
+  "explicit_surfaces": [
+    "examples/education_cards.public_domain_folder_dossier.json",
+    "examples/rendered/public_domain_dossier_evidence_coverage.json",
+    "examples/rendered/public_domain_review_boundaries.json",
+    "examples/rendered/public_domain_learner_inquiry_status.json",
+    "examples/rendered/public_domain_assessment_gate_status.json",
+    "examples/rendered/public_domain_reviewer_action_queue.json",
+    "examples/rendered/public_domain_learning_dossier.md",
+    "examples/rendered/public_domain_learning_dossier.html",
+    "examples/rendered/public_domain_reviewer_action_queue.html",
+    "examples/rendered/public_domain_review_bundle_index.html"
+  ],
+  "audit_report_excluded_from_manifest_and_index": true,
+  "exclusion_reason": "The maintainer-side decision surface is excluded to avoid circular hashing and inventory broadening."
+}

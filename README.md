@@ -16,6 +16,7 @@ JSON schema and fixtures for AI-era education adaptation cards: source-bound lea
 - `examples/rendered/public_domain_reviewer_action_queue.html` — generated self-contained offline HTML projection of the source-ordered reviewer action queue.
 - `examples/rendered/public_domain_review_bundle_index.html` — generated self-contained offline landing page for the explicit public-domain review bundle.
 - `examples/rendered/public_domain_review_bundle_manifest.json` — deterministic byte-size and lowercase SHA-256 inventory for the explicit public-domain review bundle; it records file identity only.
+- `examples/rendered/public_domain_review_bundle_audit.json` — checked-in maintainer decision surface combining manifest identity, offline-index link coverage, and passive-content checks; it stays outside the manifest and index to avoid circular hashing.
 - `examples/rendered/public_domain_dossier_evidence_coverage.json` — checked-in deterministic source/evidence coverage report for the public-domain folder dossier.
 - `examples/rendered/public_domain_review_boundaries.json` — checked-in deterministic review-boundary report for the public-domain folder dossier.
 - `examples/rendered/review_packet_review_boundaries.json` — checked-in deterministic review-boundary report for the review-packet fixture.
@@ -50,6 +51,7 @@ JSON schema and fixtures for AI-era education adaptation cards: source-bound lea
 - `scripts/render_reviewer_action_queue_html.py` — deterministic stdlib renderer for the queue's local browser-review projection.
 - `scripts/render_review_bundle_index_html.py` — deterministic stdlib renderer/checker for the explicit public-domain review-bundle index; it validates local targets and writes atomically.
 - `scripts/build_review_bundle_manifest.py` — deterministic stdlib builder/checker for the explicit public-domain review bundle; it does not include itself.
+- `scripts/audit_review_bundle.py` — deterministic stdlib audit for the explicit manifest and offline index; it performs no recursive discovery and grants no approval or deployment authority.
 - `examples/rendered/minimal_learner_inquiry_status.json`, `examples/rendered/review_packet_learner_inquiry_status.json`, and `examples/rendered/public_domain_learner_inquiry_status.json` — checked-in freshness reports for all valid fixtures.
 - `examples/rendered/minimal_assessment_gate_status.json`, `examples/rendered/review_packet_assessment_gate_status.json`, and `examples/rendered/public_domain_assessment_gate_status.json` — checked-in assessment-gate freshness reports for all valid fixtures.
 - `scripts/render_learning_dossier.py` — deterministic stdlib renderer for local markdown learning dossiers/review packets.
@@ -81,6 +83,8 @@ The offline review-bundle index is a navigation-only landing page. It links the 
 
 The review-bundle manifest binds the public-domain source fixture and its checked-in JSON, Markdown, and HTML review artifacts to repository-relative paths, byte sizes, and lowercase SHA-256 hashes. File integrity is not evidence truth, educational quality, learner readiness, approval, grading, or deployment permission.
 
+The review-bundle audit combines that exact identity check with index-link coverage and passive HTML checks. Its JSON report remains a maintainer-side decision surface, outside the manifest and index, so it cannot create circular hashing or broaden the explicit inventory.
+
 ## Try it in 2 minutes
 
 ```bash
@@ -103,6 +107,7 @@ python3 scripts/report_reviewer_action_queue.py --input examples/education_cards
 python3 scripts/render_reviewer_action_queue_html.py --input examples/education_cards.public_domain_folder_dossier.json --check examples/rendered/public_domain_reviewer_action_queue.html
 python3 scripts/render_review_bundle_index_html.py --check examples/rendered/public_domain_review_bundle_index.html
 python3 scripts/build_review_bundle_manifest.py --check examples/rendered/public_domain_review_bundle_manifest.json
+python3 scripts/audit_review_bundle.py --check examples/rendered/public_domain_review_bundle_audit.json
 python3 scripts/report_forbidden_authority_fields.py --check examples/rendered/forbidden_authority_fields.json
 python3 scripts/render_learning_dossier.py --input examples/education_cards.review_packet_fixture.json --output /tmp/education_demo_dossier.md
 python3 scripts/render_learning_dossier.py --input examples/education_cards.public_domain_folder_dossier.json --output /tmp/public_domain_learning_dossier.md

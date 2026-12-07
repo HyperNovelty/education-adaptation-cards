@@ -1,5 +1,7 @@
 # Changelog
 
+- Added `scripts/audit_review_bundle.py` and the checked-in public-domain audit report. It combines exact manifest identity, explicit offline-index link coverage, and passive-content checks without recursive discovery; the report is a maintainer-side decision surface and adds no truth, quality, grading, readiness, approval, or deployment authority.
+
 - Added `scripts/render_review_bundle_index_html.py` and the checked-in public-domain offline review-bundle index. It presents the explicit source fixture, reports, dossier/queue surfaces, and exact-byte manifest in stable relative-link order; it is navigation only and adds no scoring, grading, ranking, readiness, approval, or deployment authority.
 
 - Added `scripts/build_review_bundle_manifest.py` and the checked-in public-domain review-bundle manifest. It records the explicit source fixture and checked-in JSON, Markdown, and HTML review artifacts by repository-relative path, byte size, and lowercase SHA-256 hash; the manifest is an integrity aid only and adds no evidence, readiness, approval, grading, or deployment authority.

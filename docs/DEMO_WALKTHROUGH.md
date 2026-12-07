@@ -139,9 +139,9 @@ PYTHONDONTWRITEBYTECODE=1 bash scripts/check_generated_freshness.sh
 ```
 
 The same freshness exam checks the explicit public-domain review bundle index
-before the manifest. The manifest then binds the source fixture, checked-in
-public-domain JSON, Markdown, HTML review artifacts, and index in fixed source
-order. To inspect or verify that inventory directly:
+before the manifest and the combined audit. The manifest then binds the source
+fixture, checked-in public-domain JSON, Markdown, HTML review artifacts, and
+index in fixed source order. To inspect or verify that inventory directly:
 
 ```bash
 python3 scripts/build_review_bundle_manifest.py
@@ -149,6 +149,17 @@ python3 scripts/build_review_bundle_manifest.py --bundle-root /path/to/copied/re
 ```
 
 Run that copied-root check in a local POSIX/WSL maintainer environment. The review artifacts remain portable and offline-openable; the integrity CLI fails closed where secure descriptor-relative I/O is unavailable. The manifest contains repository-relative paths, byte sizes, and lowercase SHA-256 hashes only. The copied-root check hashes members from the copied root and compares exact manifest bytes; it makes no signature or authenticity claim. Its file-integrity boundary is not evidence truth, educational quality, learner readiness, approval, grading, or deployment permission; the manifest does not include itself.
+
+Run the combined maintainer audit with:
+
+```bash
+python3 scripts/audit_review_bundle.py --check examples/rendered/public_domain_review_bundle_audit.json
+```
+
+It checks only explicit manifest identity, local index-link coverage, and
+passive index content. The report stays outside the manifest and index to
+avoid circular hashing and inventory broadening; it does not establish truth,
+quality, grading, readiness, approval, or deployment permission.
 
 Run:
 
