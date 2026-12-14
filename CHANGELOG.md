@@ -1,5 +1,7 @@
 # Changelog
 
+- Added exact fail-closed boundaries for proposed learner/tutor conversation transcript and conversation recording fields, with synthetic nested fixtures, inventory freshness, and renderer regression coverage.
+
 - Added `scripts/audit_review_bundle.py` and the checked-in public-domain audit report. It combines exact manifest identity, explicit offline-index link coverage, and passive-content checks without recursive discovery; the report is a maintainer-side decision surface and adds no truth, quality, grading, readiness, approval, or deployment authority.
 
 - Added `scripts/render_review_bundle_index_html.py` and the checked-in public-domain offline review-bundle index. It presents the explicit source fixture, reports, dossier/queue surfaces, and exact-byte manifest in stable relative-link order; it is navigation only and adds no scoring, grading, ranking, readiness, approval, or deployment authority.

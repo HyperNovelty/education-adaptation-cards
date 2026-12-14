@@ -26,6 +26,10 @@
       "reason": "must not add classroom deployment authority"
     },
     {
+      "field": "conversation_recording",
+      "reason": "must not collect learner conversation recordings"
+    },
+    {
       "field": "emotion_inference",
       "reason": "must not infer learner emotions"
     },
@@ -36,6 +40,10 @@
     {
       "field": "gradebook_write",
       "reason": "must not add grading authority"
+    },
+    {
+      "field": "learner_chat_transcript",
+      "reason": "must not collect learner conversation transcripts"
     },
     {
       "field": "learner_id",
@@ -68,6 +76,10 @@
     {
       "field": "student_records",
       "reason": "must not collect student records"
+    },
+    {
+      "field": "tutor_conversation_transcript",
+      "reason": "must not collect learner conversation transcripts"
     }
   ]
 }

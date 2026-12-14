@@ -22,6 +22,7 @@ JSON schema and fixtures for AI-era education adaptation cards: source-bound lea
 - `examples/rendered/review_packet_review_boundaries.json` — checked-in deterministic review-boundary report for the review-packet fixture.
 - `examples/rendered/minimal_review_boundaries.json` — checked-in deterministic review-boundary report for the minimal fixture.
 - `examples/rendered/forbidden_authority_fields.json` — checked-in deterministic inventory of named future-authority fields that fail closed.
+- `examples/invalid/card_learner_chat_transcript.json`, `examples/invalid/card_tutor_conversation_transcript.json`, and `examples/invalid/card_conversation_recording.json` — synthetic negative fixtures proving proposed conversation transcript and recording fields fail closed before renderer support.
 - `examples/invalid/assessment_gate_gradebook_write.json` — negative fixture proving assessment gates cannot add gradebook-write authority.
 - `examples/invalid/assessment_gate_proctoring_recording.json` — negative fixture proving assessment gates cannot collect proctoring recordings.
 - `examples/invalid/card_behavior_score.json` — negative fixture proving cards cannot score learner behavior.
@@ -63,7 +64,7 @@ This prototype is local review material only. It does not publish, contact anyon
 
 The only allowed review authority states in runnable local fixtures are `draft_only` and `needs_human_review`. Packet status, dossier mission review state, dossier review gate status, and every card `human_review.status` fail closed if promoted beyond that boundary.
 
-Named future-authority fields fail before generic key-mismatch checks. Fields for learner identity, student records, family contact data, biometric data, emotion inference, proctoring recordings, behavior scoring, LMS export/sync/course IDs, classroom deployment, gradebook writes, automated grading, and auto-publish produce `forbidden_future_authority_field=<field>` with a specific reason.
+Named future-authority fields fail before generic key-mismatch checks. Fields for learner identity, student records, family contact data, biometric data, emotion inference, learner/tutor conversation transcripts, conversation recordings, proctoring recordings, behavior scoring, LMS export/sync/course IDs, classroom deployment, gradebook writes, automated grading, and auto-publish produce `forbidden_future_authority_field=<field>` with a specific reason.
 
 The markdown renderer also fails closed before writing output: malformed JSON, non-object JSON, validation failures, and promoted review states exit nonzero with a labeled `render_boundary=failed` line. Successful renders do not add banners or extra sections beyond the deterministic dossier markdown.
 

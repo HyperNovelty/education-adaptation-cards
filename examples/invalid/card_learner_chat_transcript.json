@@ -1,0 +1,14 @@
+{
+  "review_packet": {"packet_status": "draft_only"},
+  "education_adaptation_cards": [
+    {"human_review": {"status": "needs_human_review"}},
+    {
+      "human_review": {"status": "needs_human_review"},
+      "learner_questions": [
+        {
+          "learner_chat_transcript": "synthetic transcript placeholder; no conversation is stored"
+        }
+      ]
+    }
+  ]
+}

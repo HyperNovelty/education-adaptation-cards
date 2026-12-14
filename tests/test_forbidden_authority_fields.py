@@ -69,6 +69,24 @@ FORBIDDEN_FIXTURES = {
         "field": "student_id",
         "location": "packet_student_id.json.review_packet.student_id",
     },
+    "card_learner_chat_transcript.json": {
+        "field": "learner_chat_transcript",
+        "location": (
+            "card_learner_chat_transcript.json.education_adaptation_cards[1]."
+            "learner_questions[0].learner_chat_transcript"
+        ),
+    },
+    "card_tutor_conversation_transcript.json": {
+        "field": "tutor_conversation_transcript",
+        "location": "card_tutor_conversation_transcript.json.education_adaptation_cards[0].tutor_conversation_transcript",
+    },
+    "card_conversation_recording.json": {
+        "field": "conversation_recording",
+        "location": (
+            "card_conversation_recording.json.education_adaptation_cards[2]."
+            "assessment_gates[0].conversation_recording"
+        ),
+    },
 }
 
 SENSITIVE_LEARNER_DATA_FIELDS = {
@@ -77,6 +95,9 @@ SENSITIVE_LEARNER_DATA_FIELDS = {
     "emotion_inference": "must not infer learner emotions",
     "family_contact": "must not collect family contact data",
     "proctoring_recording": "must not collect proctoring recordings",
+    "learner_chat_transcript": "must not collect learner conversation transcripts",
+    "tutor_conversation_transcript": "must not collect learner conversation transcripts",
+    "conversation_recording": "must not collect learner conversation recordings",
 }
 
 
@@ -156,6 +177,15 @@ class ForbiddenAuthorityFieldTests(unittest.TestCase):
 
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn("forbidden_authority_check=ok", result.stdout)
+
+    def test_conversation_names_are_exact_key_matches(self) -> None:
+        near_miss = {
+            "learner_chat_transcripts": "synthetic near miss",
+            "tutor_conversation_transcript_note": "synthetic near miss",
+            "conversation_recording_disabled": "synthetic near miss",
+        }
+
+        self.assertEqual([], find_forbidden_future_authority_fields(near_miss, "near_miss.json"))
 
     def test_check_does_not_mutate_target(self) -> None:
         before = INVENTORY.read_text(encoding="utf-8")

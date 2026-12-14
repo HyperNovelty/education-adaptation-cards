@@ -1,0 +1,15 @@
+{
+  "review_packet": {"packet_status": "draft_only"},
+  "education_adaptation_cards": [
+    {"human_review": {"status": "needs_human_review"}},
+    {"human_review": {"status": "needs_human_review"}},
+    {
+      "human_review": {"status": "needs_human_review"},
+      "assessment_gates": [
+        {
+          "conversation_recording": "synthetic recording placeholder; no recording is stored"
+        }
+      ]
+    }
+  ]
+}

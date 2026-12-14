@@ -50,6 +50,7 @@ FORBIDDEN_FUTURE_AUTHORITY_FIELDS = MappingProxyType(
         "emotion_inference": "must not infer learner emotions",
         "family_contact": "must not collect family contact data",
         "gradebook_write": "must not add grading authority",
+        "learner_chat_transcript": "must not collect learner conversation transcripts",
         "learner_id": "must not collect learner identity",
         "lms_course_id": "must not add LMS authority",
         "lms_export": "must not add LMS authority",
@@ -58,6 +59,8 @@ FORBIDDEN_FUTURE_AUTHORITY_FIELDS = MappingProxyType(
         "student_id": "must not collect learner identity",
         "student_record": "must not collect student records",
         "student_records": "must not collect student records",
+        "tutor_conversation_transcript": "must not collect learner conversation transcripts",
+        "conversation_recording": "must not collect learner conversation recordings",
     }
 )
 FORBIDDEN_RESPONSIBLE_USE_PATTERNS = [
