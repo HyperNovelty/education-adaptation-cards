@@ -1,0 +1,9 @@
+{
+  "review_packet": {"packet_status": "draft_only"},
+  "local_review_metadata": {
+    "dossier_boundary": {
+      "learner_precise_location": "SYNTHETIC_PRECISE_LOCATION_DISABLED"
+    }
+  },
+  "education_adaptation_cards": []
+}

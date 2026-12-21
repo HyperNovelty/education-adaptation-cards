@@ -1,0 +1,9 @@
+{
+  "review_packet": {
+    "packet_status": "draft_only",
+    "tracking_boundary": {
+      "learner_ip_address": "SYNTHETIC_NETWORK_ADDRESS_DISABLED"
+    }
+  },
+  "education_adaptation_cards": []
+}

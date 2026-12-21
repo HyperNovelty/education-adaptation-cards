@@ -46,8 +46,20 @@
       "reason": "must not collect learner conversation transcripts"
     },
     {
+      "field": "learner_device_id",
+      "reason": "must not collect persistent learner device identifiers"
+    },
+    {
       "field": "learner_id",
       "reason": "must not collect learner identity"
+    },
+    {
+      "field": "learner_ip_address",
+      "reason": "must not collect learner network addresses"
+    },
+    {
+      "field": "learner_precise_location",
+      "reason": "must not collect precise learner location"
     },
     {
       "field": "lms_course_id",

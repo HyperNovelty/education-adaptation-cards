@@ -16,6 +16,7 @@ This repository explores the idea that the next classroom may be a folder: a dur
 - Use `scripts/check_generated_freshness.sh` as the canonical maintainer exam for all checked-in generated reports and public-domain dossier/queue artifacts.
 - Keep the project local/reference-only: no student or family data, no biometric collection, no emotion inference, no proctoring recordings, no behavior scoring, no LMS integration, no classroom deployment, and no account actions.
 - Keep proposed learner/tutor conversation transcripts and conversation recordings blocked by exact named-field checks before any renderer or schema support.
+- Keep proposed learner device identifiers, network addresses, and precise locations blocked by exact named-field checks before any renderer or schema support; generic device, IP, and location keys remain unbanned.
 
 ## Program fit
 
@@ -29,6 +30,7 @@ This repository explores the idea that the next classroom may be a folder: a dur
 ## Recently completed
 
 - Added exact forbidden-field checks, synthetic nested fixtures, deterministic inventory coverage, and renderer fail-closed regressions for learner/tutor conversation transcripts and conversation recordings.
+- Added exact forbidden-field checks, synthetic nested fixtures, deterministic inventory coverage, and renderer fail-closed regressions for learner tracking fields: persistent device identifiers, network addresses, and precise location.
 
 - Added a deterministic, self-contained offline HTML review packet for the public-domain folder dossier, with fail-closed validation, escaping, freshness checks, and focused regression coverage.
 - Added a deterministic, self-contained offline HTML projection of the public-domain reviewer action queue, with source-ordered items, counts, bindings, fail-closed input handling, atomic output, freshness checks, and focused regression coverage.

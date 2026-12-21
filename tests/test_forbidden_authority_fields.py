@@ -87,6 +87,21 @@ FORBIDDEN_FIXTURES = {
             "assessment_gates[0].conversation_recording"
         ),
     },
+    "card_learner_device_id.json": {
+        "field": "learner_device_id",
+        "location": "card_learner_device_id.json.education_adaptation_cards[0].learner_device_id",
+    },
+    "packet_learner_ip_address.json": {
+        "field": "learner_ip_address",
+        "location": "packet_learner_ip_address.json.review_packet.tracking_boundary.learner_ip_address",
+    },
+    "dossier_learner_precise_location.json": {
+        "field": "learner_precise_location",
+        "location": (
+            "dossier_learner_precise_location.json.local_review_metadata.dossier_boundary."
+            "learner_precise_location"
+        ),
+    },
 }
 
 SENSITIVE_LEARNER_DATA_FIELDS = {
@@ -98,6 +113,9 @@ SENSITIVE_LEARNER_DATA_FIELDS = {
     "learner_chat_transcript": "must not collect learner conversation transcripts",
     "tutor_conversation_transcript": "must not collect learner conversation transcripts",
     "conversation_recording": "must not collect learner conversation recordings",
+    "learner_device_id": "must not collect persistent learner device identifiers",
+    "learner_ip_address": "must not collect learner network addresses",
+    "learner_precise_location": "must not collect precise learner location",
 }
 
 
@@ -186,6 +204,36 @@ class ForbiddenAuthorityFieldTests(unittest.TestCase):
         }
 
         self.assertEqual([], find_forbidden_future_authority_fields(near_miss, "near_miss.json"))
+
+    def test_learner_tracking_names_are_exact_key_matches(self) -> None:
+        near_miss = {
+            "device_id": "SYNTHETIC_GENERIC_DEVICE_ID",
+            "device_id_note": "SYNTHETIC_NEAR_MISS",
+            "ip_address": "SYNTHETIC_GENERIC_NETWORK_ADDRESS",
+            "ip_address_note": "SYNTHETIC_NEAR_MISS",
+            "location": "SYNTHETIC_GENERIC_LOCATION",
+            "location_history": "SYNTHETIC_NEAR_MISS",
+            "learner_device_id_note": "SYNTHETIC_NEAR_MISS",
+            "learner_ip_address_disabled": "SYNTHETIC_NEAR_MISS",
+            "learner_precise_location_note": "SYNTHETIC_NEAR_MISS",
+        }
+
+        self.assertEqual([], find_forbidden_future_authority_fields(near_miss, "near_miss.json"))
+        self.assertEqual(
+            {
+                "learner_device_id": "must not collect persistent learner device identifiers",
+                "learner_ip_address": "must not collect learner network addresses",
+                "learner_precise_location": "must not collect precise learner location",
+            },
+            {
+                field: FORBIDDEN_FUTURE_AUTHORITY_FIELDS[field]
+                for field in (
+                    "learner_device_id",
+                    "learner_ip_address",
+                    "learner_precise_location",
+                )
+            },
+        )
 
     def test_check_does_not_mutate_target(self) -> None:
         before = INVENTORY.read_text(encoding="utf-8")

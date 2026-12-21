@@ -37,6 +37,9 @@ EXPECTED_INVALID_FAILURES = {
     "card_learner_chat_transcript.json": "forbidden_future_authority_field=learner_chat_transcript",
     "card_tutor_conversation_transcript.json": "forbidden_future_authority_field=tutor_conversation_transcript",
     "card_conversation_recording.json": "forbidden_future_authority_field=conversation_recording",
+    "card_learner_device_id.json": "forbidden_future_authority_field=learner_device_id",
+    "packet_learner_ip_address.json": "forbidden_future_authority_field=learner_ip_address",
+    "dossier_learner_precise_location.json": "forbidden_future_authority_field=learner_precise_location",
 }
 
 
